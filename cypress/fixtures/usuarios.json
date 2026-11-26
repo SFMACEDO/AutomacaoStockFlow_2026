@@ -1,0 +1,14 @@
+{
+        "Valido":  {
+      "email": "admin@stockflow.com",
+      "senha": "123456"
+      },
+        
+      "CriarConta":  {
+      "email": "silas@stockflow.com",
+      "senha": "Cypress123",
+      "nome": "Silas",
+      "telefone":"13999888555",
+      "perfil": "Operador"
+      }
+}
