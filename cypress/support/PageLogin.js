@@ -2,7 +2,7 @@ class LoginPage {
     //Página com elementos e ações da tela de login 
     
         elementos = {
-            campoEmail:'#login-screen',
+            campoEmail:'#login-email',
             campoSenha: '#login-password',
             botaoEntrar: 'button[data-cy="login-submit"]',
             criarConta: '#go-register',
@@ -11,7 +11,9 @@ class LoginPage {
             perfilAcesso:'register-role',
             senha:'#register-password',
             confirmarSenha:'#register-confirm',
-            cadastrarUsuario:'button[data-cy="register-submit"]',           
+            cadastrarUsuario:'button[data-cy="register-submit"]',          
+            telaInicial: '#login-screen > div > h2', 
+            msgErroLogin: '#login-error',
        }
 
 
@@ -55,10 +57,18 @@ class LoginPage {
         cy.get(this.elementos.cadastrarUsuario).click();
     }
 
-    //validar se o login foi realizado com sucesso
-    //validar cadastro realizado com sucesso
-    //validar mensagem de erro ao tentar realizar login com usuário e senha inválidos
+    validarMensagemTelaInicial(msg){
+        cy.get(this.elementos.telaInicial).should('be.visible').should('have.text', msg)
+    }
 
+    validarMsgErroLogin(msg){
+        cy.get(this.elementos.msgErroLogin).should('be.visible').should('have.text', msg)
+    }
+
+    validarCampoObrigatorioSenha(msg) {
+        cy.get('#login-password').then(($input) => {
+            expect($input[0].validationMessage).to.contain(msg);
+        });
+    }
 
 } export default LoginPage;
-

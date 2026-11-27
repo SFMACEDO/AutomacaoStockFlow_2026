@@ -11,13 +11,14 @@
     "url": "git+https://github.com/SFMACEDO/AutomacaoStockFlow_2026.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Silas Macedo",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/SFMACEDO/AutomacaoStockFlow_2026/issues"
   },
   "homepage": "https://github.com/SFMACEDO/AutomacaoStockFlow_2026#readme",
   "devDependencies": {
-    "cypress": "^16.4.0"
+    "cypress": "^16.4.0",
+    "faker":"6.6.6"
   }
 }
