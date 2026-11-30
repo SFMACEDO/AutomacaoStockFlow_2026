@@ -3,7 +3,6 @@ class NewProductPage {
 
     elementos = {
         msgTelaNovoProduto: '#page-product-form > .page-head > div > p',
-
         nomeProduto: '#product-name',
         codigoProduto: '#product-sku',
         categoriaProduto: '#product-category',
@@ -18,4 +17,29 @@ class NewProductPage {
         msgErroProduto: '#product-feedback'  //msg erro = Já existe um produto cadastrado com este SKU.
     }
 
+    preencherFormularioNovoProduto(produto) {
+        cy.get(this.elementos.nomeProduto).type(produto.nome);
+        cy.get(this.elementos.codigoProduto).type(produto.codigo);
+        cy.get(this.elementos.categoriaProduto).select(produto.categoria);
+        cy.get(this.elementos.fornecedorProduto).type(produto.fornecedor);
+        cy.get(this.elementos.quantidadeProduto).type(String(produto.quantidade));
+        cy.get(this.elementos.estoqueMinimoProduto).type(String(produto.estoqueMinimo));
+        cy.get(this.elementos.precoUnitarioProduto).type(String(produto.precoUnitario));
+        cy.get(this.elementos.localizacaoProduto).type(produto.localizacao);
+    }
+
+    salvarProduto() {
+        cy.get(this.elementos.btnSalvarProduto).click();
+    }
+
+    validarMensagemSucessoProduto(mensagem) {
+        cy.get(this.elementos.msgSucessoProduto).should('contain.text', mensagem);
+    }
+
+    validarMensagemErroProduto(mensagemErro) {
+        cy.get(this.elementos.msgErroProduto).should('contain.text', mensagemErro);
+    }
+
 }
+
+export default NewProductPage;
