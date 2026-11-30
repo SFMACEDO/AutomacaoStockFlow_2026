@@ -1,10 +1,12 @@
 import pagecontrole from '../../support/PageControle.js';
 import pageNewProduct from '../../support/PageNewProduct.js';
+import ConsultaPage from '../../support/PageConsulta.js';
 
 
 describe('Cadastrar Novo Produto', { testIsolation: false }, () => {
     const controlePage = new pagecontrole()
     const novoProdutoPage = new pageNewProduct()
+    const consultaPage = new ConsultaPage()
 
     before(() => {
         cy.criarProduto();
@@ -16,6 +18,7 @@ describe('Cadastrar Novo Produto', { testIsolation: false }, () => {
         cy.loginAdm();
     });
 
+    
     // Validar o cadastro de um novo produto no sistema StockFlow
     it('Cadastrar um novo produto com sucesso', () => {
         controlePage.clicarMenuNovoProduto();
@@ -39,6 +42,14 @@ describe('Cadastrar Novo Produto', { testIsolation: false }, () => {
         });
     });
 
-    // Validar produto cadastrado no controle de estoque
+
+    // Validar produto cadastrado na tabela do controle de estoque
+    it('Validar produto cadastrado no controle de estoque', () => {
+        controlePage.clicarMenuConsulta();
+        cy.fixture('produtos').then((dadosProdutos) => {
+            const produto = dadosProdutos.Produto_1;
+            consultaPage.validarProdutoNaTabela(produto.codigoProduto);
+        });
+    });
 
 });

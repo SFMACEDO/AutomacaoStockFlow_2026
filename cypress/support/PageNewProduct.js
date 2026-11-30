@@ -9,7 +9,7 @@ class NewProductPage {
         fornecedorProduto: '#product-supplier',
         quantidadeProduto: '#product-quantity',
         estoqueMinimoProduto: '#product-minimum',
-        precoUnitarioProduto: '#product-price',
+        precoUnitarioProduto: '[data-cy="product-price"]',
         localizacaoProduto: '#product-location',
         btnSalvarProduto: '[data-cy="product-save"]', 
         btnCancelarProduto: '[data-cy="product-cancel"]',
@@ -22,10 +22,14 @@ class NewProductPage {
         cy.get(this.elementos.codigoProduto).type(produto.codigo);
         cy.get(this.elementos.categoriaProduto).select(produto.categoria);
         cy.get(this.elementos.fornecedorProduto).type(produto.fornecedor);
-        cy.get(this.elementos.quantidadeProduto).type(String(produto.quantidade));
-        cy.get(this.elementos.estoqueMinimoProduto).type(String(produto.estoqueMinimo));
-        cy.get(this.elementos.precoUnitarioProduto).type(String(produto.precoUnitario));
-        cy.get(this.elementos.localizacaoProduto).type(produto.localizacao);
+        cy.get(this.elementos.quantidadeProduto).should('be.visible')
+        .clear().type(String(produto.quantidade));
+        cy.get(this.elementos.estoqueMinimoProduto).should('be.visible').clear()
+        .type(String(produto.estoqueMinimo));
+        cy.get(this.elementos.precoUnitarioProduto).should('be.visible')
+        .type(String(produto.precoUnitario));
+        cy.get(this.elementos.localizacaoProduto)
+        .should('be.visible').clear().type(produto.localizacao);
     }
 
     salvarProduto() {
@@ -33,11 +37,11 @@ class NewProductPage {
     }
 
     validarMensagemSucessoProduto(mensagem) {
-        cy.get(this.elementos.msgSucessoProduto).should('contain.text', mensagem);
+        cy.get(this.elementos.msgSucessoProduto).should('be.visible').should('contain.text', mensagem);
     }
 
     validarMensagemErroProduto(mensagemErro) {
-        cy.get(this.elementos.msgErroProduto).should('contain.text', mensagemErro);
+        cy.get(this.elementos.msgErroProduto).should('be.visible').should('contain.text', mensagemErro);
     }
 
 }

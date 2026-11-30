@@ -1,12 +1,12 @@
 {
   "Produto_1": {
-    "nome": "Awesome Rubber Shoes",
-    "codigo": "BONEVOFE",
-    "fornecedor": "Bosco - Bahringer",
+    "nome": "Awesome Gold Bacon",
+    "codigo": "N6BRAIGM",
+    "fornecedor": "Hoeger, Pouros and Goldner",
     "categoria": "Alimentos",
-    "quantidade": 1,
-    "estoqueMinimo": 74,
-    "precoUnitario": 601.56,
-    "localizacao": "Corredor A, Prateleira 1"
+    "quantidade": 39,
+    "estoqueMinimo": 34,
+    "precoUnitario": 907.71,
+    "localizacao": "Corredor E, Prateleira 2"
   }
 }

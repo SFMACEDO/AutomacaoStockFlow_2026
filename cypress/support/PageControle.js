@@ -11,7 +11,6 @@ class ControlePage {
         btnSair:'logout-button',
         msgTelaVisaoGeral: '#page-dashboard > .page-head > div > p',
 
-      //  msgTelaConsulta: '#page-inventory > .page-head > div > p',
       //  msgTelaDados: '#page-profile > .page-head > div > p', 
         
     }
@@ -48,4 +47,6 @@ class ControlePage {
         cy.get(this.elementos.msgTelaVisaoGeral).should('be.visible').should('have.text', msg)
     }
 
-} export default ControlePage;
+} 
+
+export default ControlePage;
